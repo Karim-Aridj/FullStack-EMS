@@ -1,4 +1,5 @@
-
+import Attendance from "../models/Attendance";
+import Employee from "../models/Employee";
 
 
 
@@ -6,7 +7,7 @@
 
 //POST / api/attendance
 
-export const clockOut = async (req, res) => {
+export const clockInOut = async (req, res) => {
     try {
         const session = req.session;
         const employee = await Employee.findOne({userId: session.userId})
@@ -44,7 +45,8 @@ export const clockOut = async (req, res) => {
             // Compute working hours and day type
             const workingHours = parseFLoat(diffHours.toFixed(2))
             let dayType = "Half Day";
-            if (workingHours >=8) dayType = "Three Quarter Day";
+            if (workingHours >=8) dayType = "Full Day";
+            else if (workingHours >= 6) dayType = "Three Quarter Day"
             else if (workingHours >= 4) dayType = "Half Day";
             else dayType = "Short Day";
 
@@ -67,6 +69,21 @@ export const clockOut = async (req, res) => {
 //Get attendance for employee
 //Get  /api/attendance
 
-export const getAttendance = async (req, res) = > {
-    
+export const getAttendance = async (req, res) => {
+    try {
+        const session = req.session;
+        const employee = await Employee.findOne({userId: session.userId});
+        if(!employee) return res.status(404).json({error: "Employee not found"});
+   
+        const limit = parseInt(req.query.limit || 30);
+        const history = (await Attendance.find({employeeId: employee._id})).sort({date: -1}).limit(limit)
+
+        return res.json({
+            data: history,
+            employee: {isDeleted: employee.isDeleted}
+        })
+    } catch (error) {
+         return res.status(500).json({error: "Failed to fetch attendance"});
+
+    }
 }
