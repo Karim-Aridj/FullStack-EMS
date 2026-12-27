@@ -1,6 +1,6 @@
 import {Router} from "express";
-import {protect} from "../middleware/auth"
-import { clockInOut, getAttendance } from "../controllers/attendanceCrontroller";
+import {protect} from "../middleware/auth.js"
+import { clockInOut, getAttendance } from "../controllers/attendanceCrontroller.js";
 
 const attendanceRouter = Router();
 

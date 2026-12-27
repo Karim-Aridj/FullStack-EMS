@@ -1,6 +1,6 @@
 import {Router} from "express";
-import { createEmployee, deleteEmployee, getEmployees, updateEmployee } from "../controllers/employeeControllers";
-import { protect, protectAdmin } from "../middleware/auth";
+import { createEmployee, deleteEmployee, getEmployees, updateEmployee } from "../controllers/employeeControllers.js";
+import { protect, protectAdmin } from "../middleware/auth.js";
 
 
 const employeesRouter = Router();
@@ -8,8 +8,8 @@ const employeesRouter = Router();
 
 employeesRouter.get("/",protect,protectAdmin, getEmployees)
 employeesRouter.post("/",protect,protectAdmin, createEmployee)
-employeesRouter.put("/: id",protect,protectAdmin, updateEmployee)
-employeesRouter.delete("/: id",protect,protectAdmin, deleteEmployee)
+employeesRouter.put("/:id",protect,protectAdmin, updateEmployee)
+employeesRouter.delete("/:id",protect,protectAdmin, deleteEmployee)
 
 export default employeesRouter;
 /**we have created all 4 routes using that we can get employee details

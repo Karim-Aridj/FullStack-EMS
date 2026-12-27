@@ -5,7 +5,6 @@ import jwt from "jsonwebtoken"
 //Login for employee and admin
 // POST /api/auth/login
 
-import User from "../models/User";
 
 export const login = async (req, res) => {
     try {
